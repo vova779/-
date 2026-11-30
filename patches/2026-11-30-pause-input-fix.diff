@@ -1,0 +1,6 @@
+--- scripts/game.gd (baseline CAMPAIGN_ULTRA)
++++ scripts/game.gd (pause-input fix)
+@@
+ func _ready():
++ process_mode=Node.PROCESS_MODE_ALWAYS
+  load_settings()
