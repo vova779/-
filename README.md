@@ -2,30 +2,38 @@
 
 A Soviet-themed first-person survival horror project for Godot 4.
 
-## Current local baseline
+## Current baseline
 
-`SOVIET_SECTOR_1986_CAMPAIGN_ULTRA.zip` is the current campaign baseline produced in the ChatGPT workspace on 2026-11-30. It includes a Godot project, scripts, scenes, textures, audio, generated assets, and campaign systems.
+`SOVIET_SECTOR_1986_CAMPAIGN_ULTRA.zip` is the current workspace baseline (2026-11-30). It contains a Godot project, scripts, scenes, textures, audio, generated assets and campaign systems.
 
-## Project status
+## Gameplay systems in baseline
 
 - Campaign sectors: checkpoint/perimeter, administration, medical sector, biolab, reactor.
-- FPS player, weapon selection, ammunition, reload, sprint, crouch, flashlight, health, stamina.
-- Monsters and combat director wave system.
-- Campaign objective, keycard, intel collectible, saves/settings.
-- Pause/menu/HUD.
+- FPS player controller, weapon switching, ammo, reload, sprint, crouch, flashlight, health, stamina.
+- PM, TOZ-34 and AKS-74U weapon setups.
+- Three monster variants, combat director reinforcement waves, boss Experiment 17.
+- Mission objective/keycard, intel collectibles, save/settings, pause/menu/HUD.
+- Procedural PBR textures and audio resources.
 
-## Important honesty note
+## GitHub preservation status
 
-The project has been statically audited but not runtime-tested in Godot in the workspace. This repository currently stores the project record and engineering notes. The complete binary asset archive is retained as a workspace ZIP and must be uploaded through GitHub's web upload or git client; this connector cannot directly transfer a 5.5 MB binary ZIP from the workspace.
+This repo currently contains:
+- `scripts/player.gd` — baseline player controller source.
+- `scripts/monster.gd` — baseline monster controller source.
+- `docs/ROADMAP.md` — planned milestones and release acceptance criteria.
+- `docs/ARCHIVE_TRANSFER_STATUS.md` — truthful binary archive transfer status.
+- `patches/2026-11-30-pause-input-fix.diff` — pause processing fix patch.
 
-## Next priorities
+**The full project archive and all remaining source/assets are not yet uploaded to GitHub.** The connector can commit text files but cannot transfer the workspace binary ZIP directly. Upload the archive via GitHub web UI or a git client before treating the repository as a full backup.
 
-1. Fix and test pause/menu/input transitions in Godot.
-2. Replace corridor-reused sector layouts with distinct mission maps.
-3. Add enemy archetypes, telegraphed attacks, pathfinding, boss phases.
-4. Improve weapon animation, impact feedback, ammo pickups, and sound.
-5. Runtime test on Godot 4 and establish a reproducible release build.
+## Pause input bug identified and patched locally
 
-## Backup
+The game root was not configured to process input while the SceneTree was paused, so Escape could fail to unpause. Local patch sets the game root to `PROCESS_MODE_ALWAYS` in `_ready()`. The diff is committed here; it has not been runtime-tested in Godot yet.
 
-Current workspace archive: `SOVIET_SECTOR_1986_CAMPAIGN_ULTRA.zip` (5.5 MB).
+## Validation
+
+Static inspection only; no Godot runtime is available in this workspace. Do not treat this as a verified release.
+
+## Development priorities
+
+See `docs/ROADMAP.md`.
