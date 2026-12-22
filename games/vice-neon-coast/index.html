@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
 <meta name="theme-color" content="#071322" />
-<title>VICE: NEON COAST — Neon Coast Reborn</title>
+<title>VICE: NEON COAST — PS2 Street Edition</title>
 <meta name="description" content="Explore a detailed neon Miami-inspired open world.">
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
 <link rel="preload" as="image" href="./assets/asphalt_albedo.jpg">
@@ -148,8 +148,8 @@ function makeCar(color=0xff4d9d,police=false){
  const wheels=[];for(const s of [-1,1])for(const z of [-1.52,1.52]){const wg=new THREE.Group();wg.position.set(s*1.08,.43,z);const tire=new THREE.Mesh(new THREE.CylinderGeometry(.43,.43,.25,16),rubber);tire.rotation.z=Math.PI/2;wg.add(tire);const rim=new THREE.Mesh(new THREE.CylinderGeometry(.25,.25,.27,12),chrome);rim.rotation.z=Math.PI/2;wg.add(rim);for(let k=0;k<8;k++){const spoke=box(wg,s*.14,0,0,.035,.34,.055,chrome,false);spoke.rotation.x=k*Math.PI/4}g.add(wg);wheels.push(wg)}return {group:g,wheels,vel:0,heading:Math.PI,steer:0,police};
 }
 const playerCar=makeCar(0xff4d9d);playerCar.group.position.set(-66,0,98);scene.add(playerCar.group);playerCar.heading=Math.PI;
-const traffic=[];for(let i=0;i<9;i++){const c=makeCar(choice([0x45bfd0,0xf1b85e,0xd4d8df,0x7584b8,0x4e896e]));const lane=choice([-1,1]);c.group.position.set(rand(-190,190),0,choice(roadCoords)+lane*3.1);c.heading=lane>0?Math.PI/2:-Math.PI/2;c.vel=rand(8,15);c.route='x';scene.add(c.group);traffic.push(c)}
-const walkers=[];for(let i=0;i<18;i++){const p=makePerson(choice([0x8e4169,0x3e766a,0x8a6c43,0x5e6292]),choice([0x3a4050,0x594a44,0x273b4d]));p.group.position.set(choice(roadCoords)+rand(-18,18),0,choice(roadCoords)+rand(-18,18));p.dir=rand(0,Math.PI*2);p.timer=rand(1,5);scene.add(p.group);walkers.push(p)}
+const traffic=[];for(let i=0;i<12;i++){const c=makeCar(choice([0x45bfd0,0xf1b85e,0xd4d8df,0x7584b8,0x4e896e]));const lane=choice([-1,1]);c.group.position.set(rand(-190,190),0,choice(roadCoords)+lane*3.1);c.heading=lane>0?Math.PI/2:-Math.PI/2;c.vel=rand(8,15);c.route='x';scene.add(c.group);traffic.push(c)}
+const walkers=[];for(let i=0;i<24;i++){const p=makePerson(choice([0x8e4169,0x3e766a,0x8a6c43,0x5e6292]),choice([0x3a4050,0x594a44,0x273b4d]));p.group.position.set(choice(roadCoords)+rand(-18,18),0,choice(roadCoords)+rand(-18,18));p.dir=rand(0,Math.PI*2);p.timer=rand(1,5);scene.add(p.group);walkers.push(p)}
 let policeCar=null,policeTimer=0,warning=0,missionStep=Number(localStorage.getItem('nc_mission')||0),cash=Number(localStorage.getItem('nc_cash')||0),wanted=0,night=false,paused=false,inCar=false,camMode=0,camYaw=Math.PI,camPitch=.32,throttle=0,brake=0,stick={x:0,y:0},run=false,lookPointer=null,toastTimer=0;
 const pickups=[];function pickup(x,z,value){const g=new THREE.Group();g.position.set(x,.9,z);const gem=new THREE.Mesh(new THREE.OctahedronGeometry(.72),mat(0xffd36b,.2,.4));g.add(gem);const ring=new THREE.Mesh(new THREE.TorusGeometry(1.05,.05,8,24),mat(0xffe8a8,.3,.2));ring.rotation.x=Math.PI/2;g.add(ring);scene.add(g);pickups.push({group:g,value,active:true})}pickup(38,-96,500);pickup(-165,35,750);pickup(145,145,1000);
 const marker=new THREE.Group();const ring=new THREE.Mesh(new THREE.TorusGeometry(4,.22,10,40),mat(0xff4d9d,.25,.2));ring.rotation.x=Math.PI/2;marker.add(ring);const beam=new THREE.Mesh(new THREE.CylinderGeometry(.1,.45,10,12,1,true),new THREE.MeshBasicMaterial({color:0xff4d9d,transparent:true,opacity:.22,side:THREE.DoubleSide}));beam.position.y=5;marker.add(beam);scene.add(marker);const safe={x:-180,z:180};
